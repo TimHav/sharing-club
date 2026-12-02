@@ -291,8 +291,16 @@ function scwp_add_menu_item(){
         );
         add_submenu_page(
             'edit.php?post_type=shared_item',
-            __( 'Add lender', 'sharing-club' ),
-            __( 'Add lender', 'sharing-club' ),
+            __( 'Members', 'sharing-club' ),
+            __( 'Members', 'sharing-club' ),
+            'lend_shared_item',
+            'members',
+            'scwp_display_members_page'
+        );
+        add_submenu_page(
+            'edit.php?post_type=shared_item',
+            __( 'Add member', 'sharing-club' ),
+            __( 'Add member', 'sharing-club' ),
             'lend_shared_item',
             'add_lender',
             'scwp_display_lender_form'
@@ -406,5 +414,5 @@ function scwp_process_data(){
 add_action( 'template_redirect', 'scwp_process_data' );
 
 // ADMIN OPTION PAGE
-require_once plugin_dir_path( __FILE__ ) . 'admin-lenders.php';
+require_once plugin_dir_path( __FILE__ ) . 'admin-members.php';
 require_once plugin_dir_path( __FILE__ ) . 'admin-options.php';

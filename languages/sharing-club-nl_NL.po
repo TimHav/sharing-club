@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Plugins - Sharing Club - Development (trunk)\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sharing-club\n"
-"POT-Creation-Date: 2026-11-16T20:39:43+01:00\n"
-"PO-Revision-Date: 2026-11-16 20:40+0100\n"
+"POT-Creation-Date: 2026-12-02T22:09:20+01:00\n"
+"PO-Revision-Date: 2026-12-02 22:10+0100\n"
 "Last-Translator: admin-petitvelo <contact@netdelight.be>\n"
 "Language-Team: Dutch (Netherlands)\n"
 "Language: nl_NL\n"
@@ -69,7 +69,7 @@ msgstr "Item niet gevonden"
 msgid "Lending data"
 msgstr "Gegevens van het geleende item"
 
-#: admin-lending-form-display.php:111 sharing-club.php:415 sharing-club.php:416
+#: admin-lending-form-display.php:111 sharing-club.php:286 sharing-club.php:287
 msgid "Lending form"
 msgstr "Uitleenformulier"
 
@@ -112,7 +112,7 @@ msgstr "Beheerberichten"
 msgid "Rating"
 msgstr "Waardering"
 
-#: admin-lending-table-display.php:32 sharing-club.php:407 sharing-club.php:408
+#: admin-lending-table-display.php:32 sharing-club.php:278 sharing-club.php:279
 msgid "Lendings"
 msgstr "Uitgeleende objecten"
 
@@ -156,6 +156,148 @@ msgstr "Markeer als teruggebracht"
 #: admin-lending-table.php:103
 msgid "Status"
 msgstr "Status"
+
+#: admin-members.php:32
+msgid "You are not allowed to add a member."
+msgstr "Je mag geen lid toevoegen."
+
+#: admin-members.php:149
+msgid "You are not allowed to edit a member."
+msgstr "Je mag geen lid bewerken."
+
+#: admin-members.php:157 admin-members.php:298
+msgid "Member not found."
+msgstr "Lid niet gevonden."
+
+#: admin-members.php:207 admin-members.php:291
+msgid "You are not allowed to manage members."
+msgstr "Je mag geen leden beheren."
+
+#: admin-members.php:213
+msgid "Member added successfully."
+msgstr "Lid succesvol toegevoegd."
+
+#: admin-members.php:214
+msgid "The member was created, but some member details could not be saved."
+msgstr ""
+"Het lid is toegevoegd, maar sommige details konden niet worden opgeslagen."
+
+#: admin-members.php:215
+msgid ""
+"The member could not be created. The e-mail address may already be in use."
+msgstr ""
+"Het lid kon niet worden opgeslagen. Het e-mailadres is waarschijnlijk al in "
+"gebruik."
+
+#: admin-members.php:216
+msgid ""
+"Please enter a valid e-mail address, first name, last name, phone number, "
+"and number of children."
+msgstr ""
+"Voer een valide e-mailadres, voornaam, achternaam, telefoonnummer en aantal "
+"kinderen in."
+
+#: admin-members.php:217
+msgid "Member details updated."
+msgstr "Details van de lener zijn bijgewerkt."
+
+#: admin-members.php:218
+msgid "The member was updated, but some custom fields could not be saved."
+msgstr ""
+"De lener is toegevoegd, maar sommige details konden niet worden opgeslagen."
+
+#: admin-members.php:219
+msgid ""
+"The member details could not be updated. Check that the e-mail address is "
+"not already in use."
+msgstr ""
+"De lener kon niet worden opgeslagen. Het e-mailadres is waarschijnlijk al in "
+"gebruik."
+
+#: admin-members.php:226
+msgid "Edit member"
+msgstr "Lid bewerken"
+
+#: admin-members.php:226 admin-members.php:279 admin-members.php:332
+#: sharing-club.php:302 sharing-club.php:303
+msgid "Add member"
+msgstr "Lid toevoegen"
+
+#: admin-members.php:226
+msgid "Back to members"
+msgstr "Terug naar de lijst"
+
+#: admin-members.php:240 admin-members.php:355
+msgid "Member ID"
+msgstr "Lidnummer"
+
+#: admin-members.php:244
+msgid "E-mail"
+msgstr "E-mailadres"
+
+#: admin-members.php:248
+msgid "First name"
+msgstr "Voornaam"
+
+#: admin-members.php:252
+msgid "Last name"
+msgstr "Achternaam"
+
+#: admin-members.php:256
+msgid "Phone number"
+msgstr "Telefoonnummer"
+
+#: admin-members.php:260 admin-members.php:357
+msgid "Number of children"
+msgstr "Aantal kinderen"
+
+#: admin-members.php:263 admin-members.php:372
+msgid "1"
+msgstr "1"
+
+#: admin-members.php:264 admin-members.php:372
+msgid "2 or more"
+msgstr "2 of meer"
+
+#: admin-members.php:270 admin-members.php:358
+msgid "Member since"
+msgstr "Lid sinds"
+
+#: admin-members.php:274 admin-members.php:359
+msgid "Membership ended"
+msgstr "Einde lidmaatschap"
+
+#: admin-members.php:279
+msgid "Update member"
+msgstr "Lid bijwerken"
+
+#: admin-members.php:306
+msgid "Please check the member details and dates."
+msgstr "Controleer de lidgegevens en datums."
+
+#: admin-members.php:332 sharing-club.php:294 sharing-club.php:295
+msgid "Members"
+msgstr "Leden"
+
+#: admin-members.php:344
+msgid "Current members"
+msgstr "Actieve leden"
+
+#: admin-members.php:345
+msgid "All members, including ended memberships"
+msgstr "Alle leden, inclusief beëindigde lidmaatschappen"
+
+#: admin-members.php:347
+msgid "Filter"
+msgstr "Filter"
+
+#: admin-members.php:356
+msgid "Name"
+msgstr "Naam"
+
+#: admin-members.php:364
+msgid "No members found."
+msgstr "Geen leden gevonden."
 
 #: admin-options.php:143
 msgid "Make Sharing Club public (visible without login)"
@@ -241,77 +383,12 @@ msgstr "Object niet gevonden"
 msgid "Trashed object not found"
 msgstr "Verwijderd object niet gevonden"
 
-#: sharing-club.php:298 sharing-club.php:346
-msgid "You are not allowed to add a lender."
-msgstr "Je mag geen lener toevoegen."
-
-#: sharing-club.php:351
-msgid "Lender added successfully."
-msgstr "Lener succesvol toegevoegd."
-
-#: sharing-club.php:352
-msgid "The lender was created, but some member details could not be saved."
-msgstr ""
-"De lener is toegevoegd, maar sommige details konden niet worden opgeslagen."
-
-#: sharing-club.php:353
-msgid ""
-"The lender could not be created. The e-mail address may already be in use."
-msgstr ""
-"De lener kon niet worden opgeslagen. Het e-mailadres is waarschijnlijk al in "
-"gebruik."
-
-#: sharing-club.php:354
-msgid ""
-"Please enter a valid e-mail address, first name, last name, phone number, "
-"and number of children."
-msgstr ""
-"Voer een valide e-mailadres, voornaam, achternaam, telefoonnummer en aantal "
-"kinderen in."
-
-#: sharing-club.php:358 sharing-club.php:398 sharing-club.php:423
-#: sharing-club.php:424
-msgid "Add lender"
-msgstr "Lener toevoegen"
-
-#: sharing-club.php:369
-msgid "Member ID"
-msgstr "Lidnummer"
-
-#: sharing-club.php:373
-msgid "E-mail"
-msgstr "E-mailadres"
-
-#: sharing-club.php:377
-msgid "First name"
-msgstr "Voornaam"
-
-#: sharing-club.php:381
-msgid "Last name"
-msgstr "Achternaam"
-
-#: sharing-club.php:385
-msgid "Phone number"
-msgstr "Telefoonnummer"
-
-#: sharing-club.php:389
-msgid "Number of children"
-msgstr "Aantal kinderen"
-
-#: sharing-club.php:392
-msgid "1"
-msgstr "1"
-
-#: sharing-club.php:393
-msgid "2 or more"
-msgstr "2 of meer"
-
-#: sharing-club.php:505
+#: sharing-club.php:384
 #, php-format
 msgid "%s requested an object"
 msgstr "%s heeft een object gevraagd"
 
-#: sharing-club.php:506
+#: sharing-club.php:385
 msgid ""
 "There's a new request for lending. You can manage the requests connecting "
 "to :"
@@ -339,6 +416,9 @@ msgstr "Versturen"
 #, php-format
 msgid "This object is currently borrowed by %s."
 msgstr "Dit object is momenteel geleend door %s."
+
+#~ msgid "Add lender"
+#~ msgstr "Lid toevoegen"
 
 #~ msgid "Aantal kinderen"
 #~ msgstr "Aantal kinderen"
