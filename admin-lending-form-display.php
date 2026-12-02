@@ -27,6 +27,32 @@ function scwp_prepare_date($date, $time = '00:00:00'){
     return $date . ' ' . $time;
 }
 
+function scwp_generate_lending_member_select($selected_user_id) {
+    $users = get_users(array(
+        'orderby' => 'user_nicename',
+        'order' => 'ASC',
+    ));
+    $today = current_time('Y-m-d');
+
+    echo '<select name="user_id">';
+    echo '<option value=""></option>';
+    foreach ($users as $user) {
+        if (in_array('administrator', $user->roles, true)) {
+            continue;
+        }
+
+        $date_ended = scwp_get_lender_date_input($user->ID, 'date_ended');
+        if ($date_ended !== '' && $date_ended < $today) {
+            continue;
+        }
+
+        echo '<option value="' . esc_attr($user->ID) . '"',
+            selected($selected_user_id, $user->ID, false),
+            '>', esc_html($user->user_nicename . ' - ' . $user->display_name), '</option>';
+    }
+    echo '</select>';
+}
+
 // here we are verifying does this request is post back and have correct nonce
 if (wp_verify_nonce(@$_REQUEST['nonce'], basename(__FILE__))) {
     // combine our default item with request params
@@ -150,7 +176,7 @@ add_meta_box('form_meta_box',  __('Lending data', 'sharing-club'), 'scwp_meta_bo
             <label for="user_ID"><?php _e('User', 'sharing-club')?></label>
         </th>
         <td>
-            <?php scwp_generate_select('user_id', $wpdb->users, intval($item['user_id']), 'CONCAT(user_nicename, " - ", display_name)', NULL, ['label' => '', 'value' => '']); ?>
+            <?php scwp_generate_lending_member_select(intval($item['user_id'])); ?>
         </td>
     </tr>
     <tr class="form-field">
