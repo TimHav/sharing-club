@@ -46,9 +46,15 @@ function scwp_generate_lending_member_select($selected_user_id) {
             continue;
         }
 
+        $kids = get_user_meta($user->ID, 'kids', true);
+        $member_label = $user->user_nicename . ' - ' . $user->display_name;
+        if (is_scalar($kids) && '' !== (string) $kids) {
+            $member_label .= ' - ' . (string) $kids;
+        }
+
         echo '<option value="' . esc_attr($user->ID) . '"',
             selected($selected_user_id, $user->ID, false),
-            '>', esc_html($user->user_nicename . ' - ' . $user->display_name), '</option>';
+            '>', esc_html($member_label), '</option>';
     }
     echo '</select>';
 }
