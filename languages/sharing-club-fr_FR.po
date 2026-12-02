@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sharing-club\n"
-"POT-Creation-Date: 2026-12-02T22:09:20+01:00\n"
-"PO-Revision-Date: 2026-12-02 22:12+0100\n"
+"POT-Creation-Date: 2026-12-02T22:45:52+01:00\n"
+"PO-Revision-Date: 2026-12-02 22:48+0100\n"
 "Last-Translator: admin-petitvelo <contact@netdelight.be>\n"
 "Language-Team: Français\n"
 "Language: fr_FR\n"
@@ -44,70 +44,83 @@ msgstr "Manu Z."
 msgid "http://netdelight.be/"
 msgstr "http://netdelight.be/"
 
-#: admin-lending-form-display.php:66
+#: admin-lending-form-display.php:98
 msgid "Item was successfully saved"
 msgstr "Cet élément a bien été enregistré"
 
-#: admin-lending-form-display.php:68
+#: admin-lending-form-display.php:100
 msgid "There was an error while saving item"
 msgstr "Une erreur est survenue lors de l'enregistrement"
 
-#: admin-lending-form-display.php:75
+#: admin-lending-form-display.php:107
 msgid "Item was successfully updated"
 msgstr "Cet élément a bien été mis à jour"
 
-#: admin-lending-form-display.php:77
+#: admin-lending-form-display.php:109
 msgid "There was an error while updating item"
 msgstr "Une erreur est survenue lors de la mise à jour"
 
-#: admin-lending-form-display.php:97
+#: admin-lending-form-display.php:129
 msgid "Item not found"
 msgstr "Cet élément n'a pas été trouvé"
 
-#: admin-lending-form-display.php:106
-msgid "Lending data"
-msgstr "Détails du prêt"
-
-#: admin-lending-form-display.php:111 sharing-club.php:286 sharing-club.php:287
+#: admin-lending-form-display.php:140 sharing-club.php:286 sharing-club.php:287
 msgid "Lending form"
 msgstr "Formulaire de prêt"
 
-#: admin-lending-form-display.php:111 templates/single-shared_item.php:90
+#: admin-lending-form-display.php:140 templates/single-shared_item.php:90
 msgid "Back to list"
 msgstr "Retour à la liste"
 
-#: admin-lending-form-display.php:131
+#: admin-lending-form-display.php:171
+msgid "Lending data"
+msgstr "Détails du prêt"
+
+#: admin-lending-form-display.php:176
 msgid "Save"
 msgstr "Enregistrer"
 
-#: admin-lending-form-display.php:150 admin-lending-table.php:47
+#: admin-lending-form-display.php:180
+msgid "Currently lent items"
+msgstr "Articles actuellement empruntés"
+
+#: admin-lending-form-display.php:183 admin-lending-form-display.php:185
+msgid "Select a member to see their currently lent items."
+msgstr ""
+"Sélectionnez un membre pour voir les ouvrages qu'il a actuellement empruntés."
+
+#: admin-lending-form-display.php:184
+msgid "This member has no currently lent items."
+msgstr "Ce membre n'a actuellement aucun document emprunté."
+
+#: admin-lending-form-display.php:190 admin-lending-form-display.php:245
+#: admin-lending-table.php:46 admin-lending-table.php:101
+msgid "Object"
+msgstr "Objet"
+
+#: admin-lending-form-display.php:191 admin-lending-form-display.php:305
+#: admin-lending-table.php:49 sharing-club.php:126
+msgid "Return date"
+msgstr "Date de retour"
+
+#: admin-lending-form-display.php:237 admin-lending-table.php:47
 #: admin-lending-table.php:100
 msgid "User"
 msgstr "Utilisateur"
 
-#: admin-lending-form-display.php:158 admin-lending-table.php:46
-#: admin-lending-table.php:101
-msgid "Object"
-msgstr "Objet"
-
-#: admin-lending-form-display.php:209 admin-lending-table.php:48
+#: admin-lending-form-display.php:297 admin-lending-table.php:48
 msgid "Lending date"
 msgstr "Date de prêt"
 
-#: admin-lending-form-display.php:217 admin-lending-table.php:49
-#: sharing-club.php:126
-msgid "Return date"
-msgstr "Date de retour"
-
-#: admin-lending-form-display.php:226 templates/single-shared_item.php:69
+#: admin-lending-form-display.php:314 templates/single-shared_item.php:69
 msgid "Reviews"
 msgstr "Avis"
 
-#: admin-lending-form-display.php:234 admin-lending-table.php:51
+#: admin-lending-form-display.php:322 admin-lending-table.php:51
 msgid "Admin notes"
 msgstr "Notes de l'admin"
 
-#: admin-lending-form-display.php:242
+#: admin-lending-form-display.php:330
 msgid "Rating"
 msgstr "Note"
 
