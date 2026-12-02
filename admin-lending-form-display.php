@@ -134,9 +134,6 @@ else {
     }
 }
 
-// here we adding our custom meta box
-add_meta_box('form_meta_box',  __('Lending data', 'sharing-club'), 'scwp_meta_box_handler', 'product', 'normal', 'default');
-
 ?>
 <div class="wrap">
     <div id="icon-users" class="icon32"><br/></div>
@@ -150,29 +147,87 @@ add_meta_box('form_meta_box',  __('Lending data', 'sharing-club'), 'scwp_meta_bo
     <div id="message" class="updated"><p><?php echo esc_html($message) ?></p></div>
     <?php endif;?>
 
+    <style>
+        .scwp-lending-form-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(260px, 1.2fr); gap: 20px; align-items: start; }
+        .scwp-panel { min-width: 0; border: 1px solid #c3c4c7; background: #fff; }
+        .scwp-panel > h2 { margin: 0; padding: 12px; border-bottom: 1px solid #c3c4c7; font-size: 14px; }
+        .scwp-panel-body { padding: 12px; }
+        .scwp-current-lendings.has-items .scwp-panel-body { padding: 0; }
+        .scwp-current-lendings.has-items .widefat { border: 0; }
+        .scwp-panel .form-table { margin-top: 0; }
+        .scwp-lending-form-submit { padding: 0 12px 12px; }
+        .scwp-current-lendings .widefat.striped tbody tr.is-expired td { color: #b32d2e; }
+        @media screen and (max-width: 782px) {
+            .scwp-lending-form-layout { grid-template-columns: 1fr; }
+        }
+    </style>
     <form id="form" method="POST" enctype="multipart/form-data">
         <input type="hidden" name="nonce" value="<?php echo wp_create_nonce(basename(__FILE__))?>"/>
         <?php /* NOTICE: here we storing id to determine will be item added or updated */ ?>
         <input type="hidden" name="comment_ID" value="<?php echo esc_attr($item['comment_ID']) ?>"/>
 
-        <div class="metabox-holder" id="post-shared_item">
-            <div id="post-body">
-                <div id="post-body-content">
-                    <?php /* And here we call our custom meta box */ ?>
-                    <?php do_meta_boxes('product', 'normal', $item); ?>
+        <div class="scwp-lending-form-layout">
+            <div class="scwp-panel scwp-lending-form-fields">
+                <h2><?php esc_html_e('Lending data', 'sharing-club'); ?></h2>
+                <div class="scwp-panel-body">
+                    <?php scwp_render_lending_form_fields($item); ?>
+                </div>
+                <div class="scwp-lending-form-submit">
                     <input type="submit" value="<?php _e('Save', 'sharing-club')?>" id="submit" class="button-primary" name="submit">
                 </div>
             </div>
+            <aside class="scwp-panel scwp-current-lendings" aria-live="polite">
+                <h2><?php esc_html_e('Currently lent items', 'sharing-club'); ?></h2>
+                <div class="scwp-panel-body">
+                    <p id="scwp-current-lendings-empty"
+                       data-select-message="<?php esc_attr_e('Select a member to see their currently lent items.', 'sharing-club'); ?>"
+                       data-none-message="<?php esc_attr_e('This member has no currently lent items.', 'sharing-club'); ?>">
+                        <?php esc_html_e('Select a member to see their currently lent items.', 'sharing-club'); ?>
+                    </p>
+                    <table id="scwp-current-lendings-table" class="widefat striped" style="display: none;">
+                        <thead>
+                            <tr>
+                                <th><?php esc_html_e('Object', 'sharing-club'); ?></th>
+                                <th><?php esc_html_e('Return date', 'sharing-club'); ?></th>
+                            </tr>
+                        </thead>
+                        <tbody id="scwp-current-lendings-list"></tbody>
+                    </table>
+                </div>
+            </aside>
         </div>
     </form>
 </div>
 
 <?php
-    
-    
-                           
-    function scwp_meta_box_handler($item) {
+    function scwp_render_lending_form_fields($item) {
         global $wpdb;
+        $lent_items_by_member = array();
+        $today = current_time('Y-m-d');
+        $lent_items = $wpdb->get_results("
+            SELECT l.user_id, p.post_title,
+                   DATE_FORMAT(l.comment_date_gmt, '%d-%m-%Y') AS return_date,
+                   DATE(l.comment_date_gmt) AS return_date_iso
+            FROM {$wpdb->comments} l
+            INNER JOIN {$wpdb->posts} p ON p.ID = l.comment_post_ID
+            WHERE l.comment_type = 'lending'
+              AND l.comment_approved = 'lent'
+              AND l.user_id > 0
+              AND p.post_type = 'shared_item'
+              AND p.post_status = 'publish'
+            ORDER BY p.post_title ASC
+        ");
+        foreach ($lent_items as $lent_item) {
+            $user_id = (string) intval($lent_item->user_id);
+            if (!isset($lent_items_by_member[$user_id])) {
+                $lent_items_by_member[$user_id] = array();
+            }
+            $lent_items_by_member[$user_id][] = array(
+                'title' => $lent_item->post_title,
+                'return_date' => $lent_item->return_date,
+                'expired' => !empty($lent_item->return_date_iso) && $lent_item->return_date_iso < $today,
+            );
+        }
     ?>
 
 <table cellspacing="2" cellpadding="5" style="width: 100%;" class="form-table">
@@ -233,7 +288,8 @@ add_meta_box('form_meta_box',  __('Lending data', 'sharing-club'), 'scwp_meta_bo
                 <input type="text" id="object_autocomplete" name="object_autocomplete" value="<?php echo esc_attr($object_title) ?>" autocomplete="off" />
                 <div id="object_autocomplete_results" class="scwp-object-results"></div>
             </div>
-            <script type="application/json" id="scwp-object-options"><?php echo wp_json_encode($object_options); ?></script>
+            <script type="application/json" id="scwp-object-options"><?php echo wp_json_encode($object_options, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT); ?></script>
+            <script type="application/json" id="scwp-member-lent-items"><?php echo wp_json_encode($lent_items_by_member, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT); ?></script>
         </td>
     </tr>
     <tr class="form-field">

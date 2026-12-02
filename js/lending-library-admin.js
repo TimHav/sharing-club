@@ -6,6 +6,48 @@
             dateFormat : 'dd-mm-yy'
         });
 
+        var $memberSelect = $('select[name="user_id"]');
+        var $lentItemsList = $('#scwp-current-lendings-list');
+        var $lentItemsTable = $('#scwp-current-lendings-table');
+        var $lentItemsPanel = $lentItemsTable.closest('.scwp-current-lendings');
+        var $lentItemsEmpty = $('#scwp-current-lendings-empty');
+        var $lentItemsData = $('#scwp-member-lent-items');
+
+        if ($memberSelect.length && $lentItemsList.length && $lentItemsTable.length && $lentItemsEmpty.length && $lentItemsData.length) {
+            var lentItemsByMember = JSON.parse($lentItemsData.text());
+
+            function renderMemberLentItems() {
+                var memberId = $memberSelect.val();
+                var items = lentItemsByMember[memberId] || [];
+
+                $lentItemsList.empty();
+                $lentItemsTable.hide();
+                $lentItemsPanel.removeClass('has-items');
+                if (!memberId || !items.length) {
+                    $lentItemsEmpty
+                        .text(memberId ? $lentItemsEmpty.data('none-message') : $lentItemsEmpty.data('select-message'))
+                        .show();
+                    return;
+                }
+
+                $.each(items, function(index, item) {
+                    var $row = $('<tr>');
+                    if (item.expired) {
+                        $row.addClass('is-expired');
+                    }
+                    $('<td>').text(item.title).appendTo($row);
+                    $('<td>').text(item.return_date || '').appendTo($row);
+                    $lentItemsList.append($row);
+                });
+                $lentItemsPanel.addClass('has-items');
+                $lentItemsTable.show();
+                $lentItemsEmpty.hide();
+            }
+
+            $memberSelect.on('change', renderMemberLentItems);
+            renderMemberLentItems();
+        }
+
         var $objectInput = $('#object_autocomplete');
         var $objectId = $('#comment_post_ID');
         var $objectResults = $('#object_autocomplete_results');
